@@ -1,0 +1,1 @@
+{"name":"game-inventory-corruption-lab","private":true,"type":"module","scripts":{"test":"node --test test/*.mjs"}}

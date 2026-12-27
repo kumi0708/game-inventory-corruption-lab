@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ポは67 — 名前の1文字で、みかんが67個</title>
+<meta name="description" content="「ポ」は、メモリの中では67という数。名前の1文字を箱の個数と入れ替えて、みかんを噴き出させ、風船で家ごと飛ぶドット絵アクション。道具増殖の裏技の仕組みを遊んで確かめる。">
+<meta property="og:title" content="ポは67"><meta property="og:description" content="名前の1文字で、みかんが67個。"><meta property="og:image" content="https://kumi0708.github.io/game-inventory-corruption-lab/images/hero.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fff6e2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%2314204a' d='M2 0h4v1h1v1h1v2H7v4H1V4H0V2h1V1h1z'/><path fill='%23ec3b2f' d='M2 1h4v1h1v1H1V2h1zM2 4h4v3H2z'/><path fill='%23fff' d='M2 1h4v1H2zM3 6h2v1H3z'/><path fill='%2314204a' d='M3 4h2v1H3z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header><a class="brand" href="#/">ポは67</a><nav><a id="nplay" href="#/">遊ぶ</a><a id="nlab" href="#/lab">ラボ</a></nav><span class="gap"></span><button id="sound"></button><button id="lang"></button><a class="gh" href="https://github.com/kumi0708/game-inventory-corruption-lab">GitHub</a></header>
+<main id="game"><canvas id="screen" aria-label="game"></canvas>
+<div id="title"><h1 id="logo" aria-label="ポは67"></h1><p id="sub" hidden>PO IS 67</p><p id="tag"></p><p id="lead"></p><button id="go" class="go"></button><div id="stages"></div><p id="keys"></p></div>
+<p id="hint" role="status" hidden></p>
+<button id="back" hidden></button>
+<div id="tools" hidden><label><span id="nl"></span><input id="name" maxlength="6" autocomplete="off" spellcheck="false"></label><button id="check"></button></div>
+<div id="touch" hidden><button data-k="l" aria-label="left">◀</button><button data-k="r" aria-label="right">▶</button><span class="gap"></span><button class="pm" data-k="get">−1</button><button class="pm" data-k="put">＋1</button><button data-k="pick"></button><button data-k="press" class="main"></button><button data-k="j"></button></div>
+<div id="result" role="dialog" aria-labelledby="rt" hidden></div></main>
+<main id="lab" hidden></main>
+<script type="module" src="js/app.mjs"></script>
+</body>
+</html>

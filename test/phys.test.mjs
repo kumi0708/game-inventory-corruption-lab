@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import { advance } from '../docs/js/phys.mjs';
+const drop = n => { const walls = [{ x: -20, y: -900, w: 20, h: 1000 }, { x: 100, y: -900, w: 20, h: 1000 }, { x: -20, y: 0, w: 140, h: 40 }], list = []; for (let t = 0; t < 700; t++) { if (list.length < n) { const x = 30 + list.length * 7 % 40; list.push({ x, y: -260, px: x, py: -262, r: 5 }); } advance(list, walls); } return list; };
+test('67個が箱の中に収まり、床も壁も抜けない', () => { for (const b of drop(67)) { assert.ok(b.x > 3 && b.x < 97, `x ${b.x}`); assert.ok(b.y < -3, `y ${b.y}`); } });
+test('積み上がった山は落ち着き、大きく重ならない', () => { const l = drop(67); let over = 0; for (let i = 0; i < 67; i++) for (let j = 0; j < i; j++) over = Math.max(over, 10 - Math.hypot(l[i].x - l[j].x, l[i].y - l[j].y)); assert.ok(over < 3, `重なり ${over}`); assert.ok(l.every(b => Math.hypot(b.x - b.px, b.y - b.py) < 1.2)); });
